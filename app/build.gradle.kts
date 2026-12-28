@@ -96,9 +96,10 @@ android {
                 "META-INF/NOTICE",
                 "META-INF/NOTICE.txt",
                 "META-INF/versions/**",
-                // Trim unused legacy font CMaps not required for standard PDF text extraction
+                // Trim unused legacy font CMaps & BouncyCastle post-quantum tables
                 "org/apache/pdfbox/resources/afm/**",
                 "org/apache/pdfbox/resources/ttf/LiberationSans-Regular.ttf",
+                "org/bouncycastle/pqc/**",
             )
         }
     }

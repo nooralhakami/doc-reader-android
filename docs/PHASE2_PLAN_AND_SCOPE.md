@@ -45,8 +45,8 @@ All licences are permissive (`Apache-2.0`, `BSD-2-Clause`, or `MIT`). Test-only 
 | Alias | Artifact | Version | Licence | Scope |
 |---|---|---|---|---|
 | `agp` | `com.android.application` | `8.13.2` | Apache-2.0 | Build |
-| `kotlin` | `org.jetbrains.kotlin.*` | `2.2.21` | Apache-2.0 | Build |
-| `ksp` | `com.google.devtools.ksp` | `2.2.21-2.0.5` | Apache-2.0 | Build |
+| `kotlin` | `org.jetbrains.kotlin.*` | `2.2.20` | Apache-2.0 | Build |
+| `ksp` | `com.google.devtools.ksp` | `2.2.20-2.0.2` | Apache-2.0 | Build |
 | `composeBom` | `androidx.compose:compose-bom` | `2026.05.01` | Apache-2.0 | UI |
 | `material3` | `androidx.compose.material3:material3` | *(from BOM)* | Apache-2.0 | UI |
 | `coreKtx` | `androidx.core:core-ktx` | `1.17.0` | Apache-2.0 | Core |
