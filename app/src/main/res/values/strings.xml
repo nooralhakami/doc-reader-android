@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DocReader</string>
+    <string name="tagline_offline">Offline · Ad-free · No internet</string>
+
+    <!-- Library -->
+    <string name="tab_recents">Recents</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_favorites">Favorites</string>
+    <string name="tab_collections">Collections</string>
+    <string name="continue_reading">Continue reading</string>
+    <string name="search_files">Search by file name…</string>
+    <string name="open_file">Open file</string>
+    <string name="add_folder">Add folder</string>
+    <string name="new_collection">New collection</string>
+    <string name="collection_name">Collection name</string>
+    <string name="empty_library_title">No documents yet</string>
+    <string name="empty_library_body">Pick a PDF, Markdown, or TXT file, or link a folder. Files are never copied or moved.</string>
+    <string name="empty_favorites">No favorite documents yet.</string>
+    <string name="empty_folders">No folders linked yet. Tap + Folder to browse safely via Android.</string>
+    <string name="empty_collections">No collections yet. Create one to group related documents.</string>
+    <string name="remove_from_library">Remove from library</string>
+    <string name="remove_folder">Unlink folder</string>
+    <string name="rescan_folders">Rescan folders</string>
+    <string name="indexing_folders">Scanning linked folders…</string>
+    <string name="manage_collections">Collections</string>
+    <string name="toggle_favorite">Toggle favorite</string>
+    <string name="offline_badge">100% Offline</string>
+
+    <!-- Common reader actions -->
+    <string name="back">Back</string>
+    <string name="search">Search</string>
+    <string name="search_in_doc">Search in document…</string>
+    <string name="no_matches">No matches found</string>
+    <string name="bookmark_add">Add bookmark</string>
+    <string name="bookmark_remove">Remove bookmark</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="no_bookmarks">No bookmarks saved yet.</string>
+    <string name="table_of_contents">Contents</string>
+    <string name="no_toc">No table of contents in this document.</string>
+    <string name="settings">Reading settings</string>
+    <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">OK</string>
+    <string name="save">Save</string>
+    <string name="copy">Copy</string>
+    <string name="share">Share</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="loading">Opening document…</string>
+    <string name="empty_file_title">Empty file</string>
+    <string name="empty_file_body">This file contains 0 bytes of readable content.</string>
+    <string name="error_open_title">Could not open file</string>
+    <string name="error_permission_expired">Access to this file expired. Please open it again using the file picker.</string>
+    <string name="unsupported_format">Unsupported file format. Only PDF, Markdown (.md), and Text (.txt) are supported.</string>
+    <string name="jump_to_page">Go to page</string>
+    <string name="jump_to_line">Go to line</string>
+    <string name="page_of">Page %1$s of %2$s</string>
+    <string name="line_of">Line %1$s of %2$s</string>
+    <string name="match_count">%1$s / %2$s</string>
+    <string name="brightness">Brightness</string>
+    <string name="select_text">Extract / Select text</string>
+    <string name="extracted_text_empty">No extractable text on this page (it may be a scanned image).</string>
+
+    <!-- PDF specific -->
+    <string name="pdf_continuous">Continuous</string>
+    <string name="pdf_single_page">Single page</string>
+    <string name="pdf_fit_width">Fit width</string>
+    <string name="pdf_fit_page">Fit page</string>
+    <string name="pdf_night_invert">Night mode (image-safe)</string>
+    <string name="pdf_render_only_banner">Render-only mode: this PDF is very large for text search on this device, so pages stay fast and light.</string>
+    <string name="pdf_text_indexing">Preparing search index…</string>
+    <string name="pdf_password_protected">This PDF is password-protected and cannot be opened in read-only v1.</string>
+    <string name="pdf_corrupt">This PDF appears damaged or unreadable.</string>
+    <string name="zoom_level">Zoom %1$s%%</string>
+
+    <!-- Markdown specific -->
+    <string name="md_rendered">Rendered</string>
+    <string name="md_raw">Raw</string>
+    <string name="md_split">Split</string>
+    <string name="md_wrap_raw">Wrap raw lines</string>
+    <string name="md_remote_image_offline">External image blocked (offline mode)</string>
+    <string name="md_open_link_failed">No browser app available to open this link.</string>
+    <string name="md_copy_code">Copy code</string>
+    <string name="md_large_notice">Large Markdown file: rendered progressively for smooth scrolling.</string>
+
+    <!-- Text specific -->
+    <string name="encoding_label">Encoding</string>
+    <string name="encoding_auto">Auto</string>
+    <string name="encoding_detected">Detected: %1$s</string>
+    <string name="encoding_broken_banner">Some bytes could not be decoded cleanly and were replaced with . Try another encoding in Settings.</string>
+
+    <!-- Shared Settings -->
+    <string name="theme_label">Theme</string>
+    <string name="theme_paper">Paper</string>
+    <string name="theme_sepia">Sepia</string>
+    <string name="theme_night">Night</string>
+    <string name="theme_black">True Black</string>
+    <string name="font_family">Font</string>
+    <string name="font_system">Sans</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_mono">Mono</string>
+    <string name="font_size">Font size</string>
+    <string name="line_spacing">Line spacing</string>
+    <string name="margins">Margins</string>
+    <string name="justify_text">Justify paragraphs</string>
+    <string name="keep_screen_on">Keep screen on</string>
+    <string name="page_turn_animation">Page-turn animation</string>
+    <string name="direction_label">Text direction</string>
+    <string name="dir_auto">Auto</string>
+    <string name="dir_rtl">RTL</string>
+    <string name="dir_ltr">LTR</string>
+    <string name="digits_label">Digits</string>
+    <string name="digits_western">123</string>
+    <string name="digits_arabic_indic">١٢٣</string>
+    <string name="pdf_layout">PDF layout</string>
+    <string name="pdf_fit">PDF fit</string>
+    <string name="bookmark_label_page">Page %1$s</string>
+    <string name="bookmark_label_line">Line %1$s</string>
+    <string name="bookmark_label_section">Section %1$s</string>
+    <string name="delete">Delete</string>
+    <string name="create">Create</string>
+    <string name="done">Done</string>
+    <string name="reopen_file">Re-open file</string>
+    <string name="progress_percent">%1$s%%</string>
+</resources>

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قارئ الوثائق</string>
+    <string name="tagline_offline">دون إنترنت · بلا إعلانات · بلا حساب</string>
+
+    <!-- المكتبة -->
+    <string name="tab_recents">الأخيرة</string>
+    <string name="tab_folders">المجلدات</string>
+    <string name="tab_favorites">المفضلة</string>
+    <string name="tab_collections">المجموعات</string>
+    <string name="continue_reading">متابعة القراءة</string>
+    <string name="search_files">ابحث باسم الملف…</string>
+    <string name="open_file">فتح ملف</string>
+    <string name="add_folder">إضافة مجلد</string>
+    <string name="new_collection">مجموعة جديدة</string>
+    <string name="collection_name">اسم المجموعة</string>
+    <string name="empty_library_title">لا توجد ملفات بعد</string>
+    <string name="empty_library_body">اختر ملف PDF أو Markdown أو TXT أو اربط مجلداً. لا تُنسخ الملفات ولا تُنقل أبداً.</string>
+    <string name="empty_favorites">لا توجد ملفات في المفضلة بعد.</string>
+    <string name="empty_folders">لا توجد مجلدات مربوطة. اضغط «إضافة مجلد» للاختيار الآمن عبر النظام.</string>
+    <string name="empty_collections">لا توجد مجموعات بعد. أنشئ مجموعة لتنظيم ملفاتك.</string>
+    <string name="remove_from_library">إزالة من المكتبة</string>
+    <string name="remove_folder">فك ربط المجلد</string>
+    <string name="rescan_folders">تحديث المجلدات</string>
+    <string name="indexing_folders">جارٍ فحص المجلدات المربوطة…</string>
+    <string name="manage_collections">المجموعات</string>
+    <string name="toggle_favorite">تبديل المفضلة</string>
+    <string name="offline_badge">دون إنترنت 100%</string>
+
+    <!-- إجراءات القارئ المشتركة -->
+    <string name="back">رجوع</string>
+    <string name="search">بحث</string>
+    <string name="search_in_doc">ابحث داخل المستند…</string>
+    <string name="no_matches">لا توجد نتائج مطابقة</string>
+    <string name="bookmark_add">إضافة إشارة مرجعية</string>
+    <string name="bookmark_remove">حذف الإشارة المرجعية</string>
+    <string name="bookmarks">الإشارات المرجعية</string>
+    <string name="no_bookmarks">لا توجد إشارات مرجعية محفوظة.</string>
+    <string name="table_of_contents">الفهرس</string>
+    <string name="no_toc">لا يوجد فهرس محتويات في هذا المستند.</string>
+    <string name="settings">إعدادات القراءة</string>
+    <string name="close">إغلاق</string>
+    <string name="cancel">إلغاء</string>
+    <string name="confirm">موافق</string>
+    <string name="save">حفظ</string>
+    <string name="copy">نسخ</string>
+    <string name="share">مشاركة</string>
+    <string name="copied">تم النسخ إلى الحافظة</string>
+    <string name="loading">جارٍ فتح المستند…</string>
+    <string name="empty_file_title">ملف فارغ</string>
+    <string name="empty_file_body">يحتوي هذا الملف على 0 بايت ولا يوجد نص قابل للقراءة.</string>
+    <string name="error_open_title">تعذّر فتح الملف</string>
+    <string name="error_permission_expired">انتهت صلاحية الوصول إلى هذا الملف. يرجى إعادة فتحه عبر منتقي الملفات.</string>
+    <string name="unsupported_format">صيغة غير مدعومة. يدعم التطبيق ملفات PDF وMarkdown (.md) والنص العادي (.txt) فقط.</string>
+    <string name="jump_to_page">الانتقال إلى صفحة</string>
+    <string name="jump_to_line">الانتقال إلى سطر</string>
+    <string name="page_of">صفحة %1$s من %2$s</string>
+    <string name="line_of">سطر %1$s من %2$s</string>
+    <string name="match_count">%1$s / %2$s</string>
+    <string name="brightness">السطوع</string>
+    <string name="select_text">استخراج / تحديد النص</string>
+    <string name="extracted_text_empty">لا يوجد نص قابل للاستخراج في هذه الصفحة (قد تكون صورة ممسوحة ضوئياً).</string>
+
+    <!-- خاص بملفات PDF -->
+    <string name="pdf_continuous">تمرير متصل</string>
+    <string name="pdf_single_page">صفحة واحدة</string>
+    <string name="pdf_fit_width">ملاءمة العرض</string>
+    <string name="pdf_fit_page">ملاءمة الصفحة</string>
+    <string name="pdf_night_invert">وضع ليلي (يحافظ على الصور)</string>
+    <string name="pdf_render_only_banner">وضع العرض فقط: حجم ملف PDF كبير جداً للبحث النصي على هذا الجهاز، لضمان السرعة وتوفير الذاكرة.</string>
+    <string name="pdf_text_indexing">جارٍ تجهيز فهرس البحث…</string>
+    <string name="pdf_password_protected">ملف PDF محمي بكلمة مرور ولا يُدعم فتحه في النسخة الأولى للقراءة فقط.</string>
+    <string name="pdf_corrupt">يبدو أن ملف PDF تالف أو غير قابل للقراءة.</string>
+    <string name="zoom_level">تكبير %1$s%%</string>
+
+    <!-- خاص بملفات Markdown -->
+    <string name="md_rendered">منسّق</string>
+    <string name="md_raw">خام</string>
+    <string name="md_split">منقسم</string>
+    <string name="md_wrap_raw">التفاف الأسطر في الخام</string>
+    <string name="md_remote_image_offline">صورة خارجية محجوبة (وضع دون إنترنت)</string>
+    <string name="md_open_link_failed">لا يوجد متصفح متاح لفتح هذا الرابط.</string>
+    <string name="md_copy_code">نسخ الكود</string>
+    <string name="md_large_notice">ملف Markdown كبير: يُعرض تدريجياً لضمان سلاسة التمرير.</string>
+
+    <!-- خاص بالملفات النصية -->
+    <string name="encoding_label">الترميز</string>
+    <string name="encoding_auto">تلقائي</string>
+    <string name="encoding_detected">المكتشف: %1$s</string>
+    <string name="encoding_broken_banner">تعذّر فك ترميز بعض البايتات واستُبدلت بالرمز . يمكنك تجربة ترميز آخر من الإعدادات.</string>
+
+    <!-- الإعدادات المشتركة -->
+    <string name="theme_label">المظهر</string>
+    <string name="theme_paper">ورقي</string>
+    <string name="theme_sepia">بني دافئ</string>
+    <string name="theme_night">ليلي</string>
+    <string name="theme_black">أسود حقيقي</string>
+    <string name="font_family">الخط</string>
+    <string name="font_system">افتراضي</string>
+    <string name="font_serif">نسخ/مذيّل</string>
+    <string name="font_mono">أحادي العرض</string>
+    <string name="font_size">حجم الخط</string>
+    <string name="line_spacing">تباعد الأسطر</string>
+    <string name="margins">الهوامش</string>
+    <string name="justify_text">ضبط الفقرات</string>
+    <string name="keep_screen_on">إبقاء الشاشة مضاءة</string>
+    <string name="page_turn_animation">حركة تقليب الصفحات</string>
+    <string name="direction_label">اتجاه النص</string>
+    <string name="dir_auto">تلقائي</string>
+    <string name="dir_rtl">يمين→يسار</string>
+    <string name="dir_ltr">يسار→يمين</string>
+    <string name="digits_label">الأرقام</string>
+    <string name="digits_western">123</string>
+    <string name="digits_arabic_indic">١٢٣</string>
+    <string name="pdf_layout">عرض PDF</string>
+    <string name="pdf_fit">ملاءمة PDF</string>
+    <string name="bookmark_label_page">صفحة %1$s</string>
+    <string name="bookmark_label_line">سطر %1$s</string>
+    <string name="bookmark_label_section">قسم %1$s</string>
+    <string name="delete">حذف</string>
+    <string name="create">إنشاء</string>
+    <string name="done">تم</string>
+    <string name="reopen_file">إعادة فتح الملف</string>
+    <string name="progress_percent">%1$s%%</string>
+</resources>
