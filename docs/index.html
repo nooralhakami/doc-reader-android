@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قارئ الوثائق DocReader — تحميل</title>
+<meta name="description" content="قارئ وثائق أندرويد خفيف: PDF وWord وExcel وMarkdown وغيرها، دون إعلانات أو حسابات.">
+<style>
+:root{--bg:#fffbf2;--ink:#1c1b17;--accent:#1b6b3a;--card:#fff;--muted:#6b6659}
+@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#e8e3d8;--accent:#8fcb9b;--card:#1e1e1e;--muted:#a49c8c}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.hero{text-align:center;padding:24px 0 8px}
+.hero img{width:112px;height:112px;border-radius:24px}
+h1{margin:12px 0 4px;font-size:34px}.sub{color:var(--muted);margin:0}
+.dl{display:inline-block;margin:24px 0 8px;background:var(--accent);color:#fff;text-decoration:none;
+  font-size:20px;font-weight:700;padding:16px 44px;border-radius:16px}
+.ver{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid #0002;border-radius:16px;padding:18px 22px;margin:18px 0}
+.card h2{margin:0 0 8px;font-size:20px}
+ul{margin:0;padding-inline-start:22px}
+code{direction:ltr;display:inline-block;word-break:break-all;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:14px;margin-top:32px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="icon.png" alt="أيقونة قارئ الوثائق">
+    <h1>قارئ الوثائق</h1>
+    <p class="sub">DocReader — يفتح ملفاتك من واتساب ومدير الملفات، دون إعلانات أو حسابات</p>
+    <a class="dl" id="dl" href="https://github.com/nooralhakami/doc-reader-android/releases/latest">تنزيل لأندرويد</a>
+    <div class="ver" id="ver">أندرويد 8 فأحدث</div>
+  </div>
+
+  <div class="card"><h2>الأنواع المدعومة</h2>
+    <p>PDF · Word (DOCX/DOC) · Excel (XLSX/XLS) · PowerPoint (PPTX/PPT) · EPUB · ODT/ODS/ODP · HTML · RTF · Markdown · TXT/LOG · CSV/TSV · JSON/YAML · XML · كود · صور</p>
+  </div>
+
+  <div class="card"><h2>المميزات</h2><ul>
+    <li>Markdown احترافي بخط Cairo وفهرس عناوين واتجاه عربي</li>
+    <li>PDF بتمرير عمودي مستمر وألوان صور ثابتة في الوضع الليلي وعرض أفقي كامل</li>
+    <li>تحرير وحفظ في المكان، بحث واستبدال، تحويل على الجهاز</li>
+    <li>CSV جدولًا وJSON شجرة وكود ملوّن، وفتح مجلد كامل</li>
+    <li>تحديث تلقائي وبحث عن تحديثات من داخل التطبيق</li>
+    <li>خفيف، دون إعلانات أو حسابات، والإنترنت لبحث التحديثات فقط</li>
+  </ul></div>
+
+  <div class="card"><h2>جديد هذا الإصدار</h2><p id="notes">—</p>
+    <p class="ver">بصمة SHA-256: <code id="sha">—</code></p>
+  </div>
+
+  <div class="card"><h2>التثبيت</h2><ul>
+    <li>نزّل ملف APK ثم افتحه ووافق على التثبيت من هذا المصدر عند طلب أندرويد.</li>
+    <li>التحديثات بعدها من داخل التطبيق: زر «البحث عن تحديثات» أو تلقائيًا عند الفتح.</li>
+  </ul></div>
+
+  <footer>المستودع: <a href="https://github.com/nooralhakami/doc-reader-android">github.com/nooralhakami/doc-reader-android</a></footer>
+</div>
+<script>
+fetch("https://raw.githubusercontent.com/nooralhakami/doc-reader-android/main/update.json")
+  .then(r => r.json())
+  .then(j => {
+    if (j.apkUrl) document.getElementById("dl").href = j.apkUrl;
+    document.getElementById("ver").textContent =
+      "الإصدار " + j.latestVersion + " · أندرويد 8 فأحدث";
+    if (j.releaseNotes) document.getElementById("notes").textContent = j.releaseNotes;
+    if (j.sha256) document.getElementById("sha").textContent = j.sha256;
+  }).catch(() => {});
+</script>
+</body>
+</html>

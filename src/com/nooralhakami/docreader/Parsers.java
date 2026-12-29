@@ -491,4 +491,120 @@ public class Parsers {
         if (d[0]=='B' && d[1]=='M') return true;                                 // BMP
         return false;
     }
+
+    // ---------- Markdown / conversion helpers (v2.1) ----------
+    public static boolean isCodeExt(String e) {
+        return e.matches("py|js|ts|jsx|tsx|java|kt|kts|swift|rs|go|php|rb|sql|css|scss|sh|bash|zsh|c|h|cpp|cs|yaml|yml|toml|ini|env|diff|gitignore|gradle|properties");
+    }
+    public static List<String[]> markdownHeadings(String md) {
+        List<String[]> out = new ArrayList<>();
+        boolean code = false;
+        for (String line : md.split("\n", -1)) {
+            if (line.trim().startsWith("```")) { code = !code; continue; }
+            if (code) continue;
+            Matcher m = Pattern.compile("^(#{1,6})\\s+(.+?)\\s*#*\\s*$").matcher(line);
+            if (m.matches()) out.add(new String[]{String.valueOf(m.group(1).length()),
+                m.group(2).replaceAll("[*`_]", "").trim()});
+        }
+        return out;
+    }
+    static String mdCell(String c) { return c.replace("|", "\\|").replace("\n", " ").trim(); }
+    public static String tableToMarkdown(List<List<String>> table) {
+        if (table.isEmpty()) return "";
+        int cols = 0; for (List<String> r : table) cols = Math.max(cols, r.size());
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i < table.size(); i++) {
+            out.append("|");
+            for (int c = 0; c < cols; c++)
+                out.append(" ").append(mdCell(c < table.get(i).size() ? table.get(i).get(c) : "")).append(" |");
+            out.append("\n");
+            if (i == 0) { out.append("|"); for (int c = 0; c < cols; c++) out.append(" --- |"); out.append("\n"); }
+        }
+        return out.toString();
+    }
+    public static String htmlToMarkdown(String html) {
+        String s = html.replaceAll("(?is)<script.*?</script>", " ")
+            .replaceAll("(?is)<style.*?</style>", " ");
+        Matcher hm = Pattern.compile("(?is)<h([1-6])[^>]*>(.*?)</h\\1>").matcher(s);
+        StringBuffer sb = new StringBuffer();
+        while (hm.find()) {
+            int n = Integer.parseInt(hm.group(1));
+            String hashes = "######".substring(0, n);
+            hm.appendReplacement(sb, Matcher.quoteReplacement(
+                "\n" + hashes + " " + htmlToText(hm.group(2)) + "\n"));
+        }
+        hm.appendTail(sb); s = sb.toString();
+        Matcher am = Pattern.compile("(?is)<a[^>]*href=\"([^\"]*)\"[^>]*>(.*?)</a>").matcher(s);
+        sb = new StringBuffer();
+        while (am.find()) am.appendReplacement(sb, Matcher.quoteReplacement(
+            "[" + htmlToText(am.group(2)) + "](" + am.group(1) + ")"));
+        am.appendTail(sb); s = sb.toString();
+        s = s.replaceAll("(?is)<(strong|b)>(.*?)</\\1>", "**$2**")
+             .replaceAll("(?is)<(em|i)>(.*?)</\\1>", "*$2*")
+             .replaceAll("(?i)<li[^>]*>", "\n- ")
+             .replaceAll("(?i)<br\\s*/?>", "\n")
+             .replaceAll("(?i)</(p|div|tr|blockquote|ul|ol|table)>", "\n\n")
+             .replaceAll("(?i)</t[dh]>", " | ")
+             .replaceAll("<[^>]+>", "");
+        return unescapeXml(s).replaceAll("[ \\t]+", " ").replaceAll("\\n{3,}", "\n\n").trim();
+    }
+    public static String textToMarkdown(String title, String text) {
+        String t = title == null ? "وثيقة" : title.replaceAll("\\.[^.]+$", "");
+        return "# " + t + "\n\n" + text.trim() + "\n";
+    }
+    public static String markdownToHtml(String title, String md) {
+        StringBuilder b = new StringBuilder();
+        boolean code = false, list = false;
+        for (String line : md.split("\n", -1)) {
+            String l = line.trim();
+            if (l.startsWith("```")) { b.append(code ? "</code></pre>\n" : "<pre><code>"); code = !code; continue; }
+            if (code) { b.append(escapeHtml(line)).append("\n"); continue; }
+            Matcher h = Pattern.compile("^(#{1,6})\\s+(.*)$").matcher(l);
+            if (h.matches()) {
+                if (list) { b.append("</ul>\n"); list = false; }
+                int n = h.group(1).length();
+                b.append("<h").append(n).append(">").append(inlineHtml(h.group(2)))
+                 .append("</h").append(n).append(">\n"); continue;
+            }
+            if (l.matches("[-*+]\\s+.*")) {
+                if (!list) { b.append("<ul>\n"); list = true; }
+                b.append("<li>").append(inlineHtml(l.replaceFirst("^[-*+]\\s+", ""))).append("</li>\n"); continue;
+            }
+            if (list) { b.append("</ul>\n"); list = false; }
+            if (l.isEmpty()) continue;
+            if (l.startsWith("|")) { b.append("<p>").append(escapeHtml(l)).append("</p>\n"); continue; }
+            b.append("<p>").append(inlineHtml(l)).append("</p>\n");
+        }
+        if (list) b.append("</ul>\n");
+        if (code) b.append("</code></pre>\n");
+        return "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">"
+            + "<title>" + escapeHtml(title == null ? "" : title) + "</title>"
+            + "<style>body{font-family:sans-serif;line-height:1.8;max-width:800px;margin:auto;padding:24px}"
+            + "pre{direction:ltr;text-align:left;overflow-x:auto;background:#f4f4f4;padding:12px}</style></head><body>"
+            + b + "</body></html>";
+    }
+    static String escapeHtml(String s) {
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+    }
+    static String inlineHtml(String s) {
+        String e = escapeHtml(s);
+        e = e.replaceAll("\\*\\*(.+?)\\*\\*", "<strong>$1</strong>");
+        e = e.replaceAll("`([^`]+)`", "<code>$1</code>");
+        e = e.replaceAll("\\[([^\\]]+)\\]\\(([^)]+)\\)", "<a href=\"$2\">$1</a>");
+        return e;
+    }
+    public static String jsonTree(String s) {
+        String pretty = prettyJson(s);
+        StringBuilder out = new StringBuilder();
+        for (String line : pretty.split("\n")) {
+            String t = line.trim();
+            int indent = (line.length() - line.replaceFirst("^ +", "").length()) / 2;
+            for (int i = 0; i < indent; i++) out.append("│  ");
+            if (t.endsWith("{") || t.endsWith("[")) out.append("▸ ");
+            else if (t.startsWith("}") || t.startsWith("]")) out.append("▾ ");
+            else out.append("· ");
+            out.append(t).append("\n");
+        }
+        return out.toString();
+    }
 }
