@@ -201,6 +201,20 @@
       padding-inline-start: 12px;
       margin-top: 12px;
     }
+    .warn-box {
+      font-size: 14px;
+      color: var(--ink);
+      background: rgba(217, 138, 43, 0.12);
+      border: 1px solid rgba(217, 138, 43, 0.45);
+      border-inline-start: 4px solid #d98a2b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+    .warn-box strong { color: #8c4f0a; }
+    @media (prefers-color-scheme: dark) {
+      .warn-box strong { color: #f6b868; }
+    }
     footer {
       text-align: center;
       color: var(--muted);
@@ -241,14 +255,26 @@
     </section>
 
     <section class="card">
-      <h2>التحقق من الملف (SHA-256)</h2>
-      <p style="margin:0 0 6px;">تأكد من سلامة ملف <span class="ltr"><code>DocReader-1.0.0-release.apk</code></span> بمقارنة بصمته قبل التثبيت:</p>
+      <h2>التحقق من الملف وتوقيع الإصدار الموحّد</h2>
+      <p style="margin:0 0 6px;">1) بصمة ملف <span class="ltr"><code>DocReader-1.0.0-release.apk</code></span> (SHA-256):</p>
       <div class="sha-box">
         <code id="sha-value">ec49f935f325c0739eeedc52eecd970828825f6e0c74799a48f546885dcc243a</code>
-        <button type="button" class="copy-btn" id="copy-sha-btn">نسخ البصمة</button>
+        <button type="button" class="copy-btn" id="copy-sha-btn">نسخ بصمة APK</button>
       </div>
       <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
-      <p class="note">ملاحظة: يتم إرفاق ملف APK الموقّع بأصول إصدار GitHub Release عبر سير العمل الآلي <code>release-assets.yml</code>. إذا لم يظهر الملف فورًا في رابط التحميل المباشر، تحقّق من صفحة الإصدار على GitHub أو من ملف <code>update.json</code>.</p>
+
+      <p style="margin:12px 0 6px;">2) بصمة شهادة التوقيع الرسمية الموحّدة (Certificate SHA-256 · <span class="ltr">alias: <code id="cert-alias">docreader-release</code></span>):</p>
+      <div class="sha-box">
+        <code id="cert-sha-value">923f847516b08b38874e8379007df4e89bf9688e64a60667894d9ff5e5adffb6</code>
+        <button type="button" class="copy-btn" id="copy-cert-btn">نسخ بصمة الشهادة</button>
+      </div>
+      <div class="copy-status" id="copy-cert-status" role="status" aria-live="polite"></div>
+
+      <div class="warn-box" role="alert">
+        <strong>تحذير مهم: لا تثبّت نسخة موقّعة بمفتاح مختلف.</strong><br>
+        تُوقَّع جميع الإصدارات الرسمية لقارئ الوثائق بمفتاح واحد ثابت (<span class="ltr"><code>docreader-release</code></span>) حتى يعمل كل تحديث مباشرًا فوق النسخة السابقة دون حذف أو فقدان الإشارات المرجعية.<br>
+        إذا ظهر لك خطأ «<strong>حزمة التثبيت لا تطابق</strong>» أو «التطبيق غير مثبّت» فهذا يعني أن لديك نسخة قديمة موقّعة بمفتاح مختلف (مثل نموذج Java/<code>build.sh</code> الأولي أو نسخة تجريبية <code>debug</code>): قم <strong>بإلغاء تثبيت النسخة القديمة مرة واحدة فقط</strong> ثم ثبّت <span class="ltr"><code>DocReader-1.0.0-release.apk</code></span> الرسمي. ملفاتك على الجهاز لا تُحذف أبدًا لأن التطبيق يقرؤها في مكانها عبر SAF، وبعدها ستعمل جميع التحديثات القادمة فوق التطبيق مباشرة.
+      </div>
     </section>
 
     <section class="card">
@@ -267,9 +293,9 @@
     <section class="card">
       <h2>خطوات التثبيت اليدوي على أندرويد</h2>
       <ol>
-        <li>اضغط زر <strong>تحميل APK</strong> أعلاه لتنزيل الملف على جهازك.</li>
-        <li>افتح الملف من الإشعارات أو مدير الملفات.</li>
-        <li>عند طلب أندرويد، وافق على خيار <strong>«السماح من هذا المصدر»</strong> للمتصفح أو مدير الملفات لمرة واحدة.</li>
+        <li>اضغط زر <strong>تحميل APK</strong> أعلاه لتنزيل الملف الرسمي الموقّع.</li>
+        <li>إذا كانت لديك نسخة قديمة موقّعة بمفتاح مختلف، احذفها مرة واحدة فقط قبل التثبيت.</li>
+        <li>افتح الملف من الإشعارات أو مدير الملفات، ووافق على <strong>«السماح من هذا المصدر»</strong> عند طلب أندرويد.</li>
         <li>اضغط <strong>تثبيت</strong> ثم افتح «قارئ الوثائق» وابدأ باختيار ملف PDF أو MD أو TXT أو ربط مجلد.</li>
       </ol>
     </section>
@@ -279,9 +305,9 @@
       <h3>الإصدار 1.0.0 — 2026-12-29</h3>
       <p id="release-notes" style="margin:0 0 8px;">الإصدار 1.0.0 (قارئ الوثائق): تطبيق مجاني عربي RTL بلا إعلانات ولا حسابات ولا إذن إنترنت (3.94 MB فقط). يدعم PDF وMarkdown وTXT، مع تحسينات Material 3 Expressive، وخط حتى 200%، ودعم TalkBack، وألوان ديناميكية اختيارية (أندرويد 12+)، وانتقالات خفيفة، وأساس آمن لآلية التحديث الاختياري/الإجباري المعطّل افتراضيًا.</p>
       <ul>
+        <li>توحيد مفتاح التوقيع الرسمي (<code>docreader-release</code>) عبر جميع مسارات البناء والتحقق والإصدار لضمان التحديث المباشر دون حذف.</li>
         <li>تحسينات واجهة Material 3 Expressive: استبدال <code>TabRow</code> المتقادم بـ <code>PrimaryTabRow</code> / <code>PrimaryScrollableTabRow</code>، شارة أوفلاين واضحة، وعناوين/صفوف محسّنة لـ TalkBack.</li>
         <li>أساس تحديث اختياري وإجباري آمن في وحدة <code>:core</code> دون كسر وعد صفر إذن إنترنت افتراضيًا (راجع <a href="./update.json">update.json</a>).</li>
-        <li>مظهر الورق والسيبيا والليلي والأسود الحقيقي، مع دعم الأرقام العربية الهندية أو الغربية.</li>
       </ul>
     </section>
 
@@ -292,15 +318,16 @@
 
   <script>
     (function () {
-      var copyBtn = document.getElementById("copy-sha-btn");
-      var shaEl = document.getElementById("sha-value");
-      var statusEl = document.getElementById("copy-status");
-      if (copyBtn && shaEl) {
-        copyBtn.addEventListener("click", function () {
-          var text = (shaEl.textContent || "").trim();
+      function wireCopy(btnId, elId, statusId, okMsg) {
+        var btn = document.getElementById(btnId);
+        var el = document.getElementById(elId);
+        var statusEl = document.getElementById(statusId);
+        if (!btn || !el || !statusEl) return;
+        btn.addEventListener("click", function () {
+          var text = (el.textContent || "").trim();
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              statusEl.textContent = "تم نسخ بصمة SHA-256 إلى الحافظة.";
+              statusEl.textContent = okMsg;
             }).catch(function () {
               statusEl.textContent = "حدّد البصمة أعلاه وانسخها يدويًا.";
             });
@@ -309,6 +336,9 @@
           }
         });
       }
+
+      wireCopy("copy-sha-btn", "sha-value", "copy-status", "تم نسخ بصمة ملف APK إلى الحافظة.");
+      wireCopy("copy-cert-btn", "cert-sha-value", "copy-cert-status", "تم نسخ بصمة شهادة التوقيع إلى الحافظة.");
 
       fetch("./update.json", { cache: "no-store" })
         .then(function (res) { return res.ok ? res.json() : null; })
@@ -326,7 +356,9 @@
             var mb = (data.sizeBytes / (1024 * 1024)).toFixed(2);
             document.getElementById("btn-size").textContent = mb + " MB";
           }
-          if (data.sha256) shaEl.textContent = data.sha256;
+          if (data.sha256) document.getElementById("sha-value").textContent = data.sha256;
+          if (data.signingCertSha256) document.getElementById("cert-sha-value").textContent = data.signingCertSha256;
+          if (data.signingKeyAlias) document.getElementById("cert-alias").textContent = data.signingKeyAlias;
           var notes = data.releaseNotesAr || data.releaseNotes;
           if (notes) document.getElementById("release-notes").textContent = notes;
         })

@@ -44,3 +44,24 @@
 - اشترط التحقق من `sha256` قبل عرض ملف التحميل أو تشغيله، ومنع أي طلب HTTP تلقائي قبل موافقة المستخدم (opt-in).
 
 > **ملاحظة حول ملفات المساهم الآخر في الجذر:** توجد في المستودع ملفات نموذج أولي منفصل بلغة Java (`src/`, `build.sh`, `AndroidManifest.xml`) تتضمن أذونات `INTERNET` و `REQUEST_INSTALL_PACKAGES`. تلك الملفات **ليست** جزءًا من تطبيق Gradle/Kotlin/Compose الأساسي (`:app` و `:core`) ولم تُحذف احترامًا لتعديلات المساهم، بينما يُبنى الإصدار الرسمي `v1.0.0` من وحدة `:app` النظيفة بصفر أذونات شبكة.
+
+## توحيد مفتاح التوقيع لضمان التحديث المباشر (دون «حزمة التثبيت لا تطابق»)
+
+> ⚠️ **تحذير: لا تثبّت نسخة موقّعة بمفتاح مختلف.**  
+> يرفض أندرويد تثبيت أي تحديث فوق نسخة مثبّتة إذا اختلفت شهادة التوقيع، ويُظهر خطأ «حزمة التثبيت لا تطابق» أو «التطبيق غير مثبّت».
+
+### الهوية الرسمية الموحّدة (معلومات عامة — دون أي أسرار)
+- **اسم ملف المفتاح (خارج المستودع):** `docreader-release.jks`
+- **الـ Alias:** `docreader-release`
+- **الشهادة (DN):** `CN=DocReader, OU=Mobile, O=NoorAlhakami, L=Riyadh, ST=Riyadh, C=SA`
+- **Certificate SHA-256:** `923f847516b08b38874e8379007df4e89bf9688e64a60667894d9ff5e5adffb6`
+- **Certificate SHA-1:** `0566015d697e6e388ce764937f5217d8ab9e4e68`
+- **الفرض الآلي:** سكربت [`scripts/verify_release_apk.sh`](../scripts/verify_release_apk.sh) يرفض أي APK لا يطابق بصمة الشهادة الرسمية في: البناء المحلي، `build.sh`، `android-ci.yml`، و`release-assets.yml`. كما يحمل `update.json` و`docs/update.json` الحقلين `signingKeyAlias` و`signingCertSha256`.
+
+### النسخ السابقة ذات المفاتيح المختلفة وخطوة الانتقال الوحيدة
+1. **نموذج Java/`build.sh` الأولي (`816a954` / `9676e2f`):** نفس الحزمة `com.nooralhakami.docreader` لكن بمفتاح مولّد محليًا (`alias: docreader`, DN `CN=DocReader, O=Noor, C=SA`, بصمة APK `565cfcb9d0726089c59d53ea6a0ef6f77ae7a9eee333cbde0af57b13e0e3b587`). تم تعديل `build.sh` الآن ليستخدم نفس `docreader-release.jks` ويرفض توليد مفتاح جديد تلقائيًا.
+2. **نسخ `debug` العابرة (`CN=Android Debug`):** شهادة المحاكي/الـ VM (مثل `5739ba49a13523cea688ba013180ab0388e11486d692637d338b41a306815db5`). نسخة Gradle `:app` debug تحمل معرّفًا منفصلًا (`com.nooralhakami.docreader.debug`) ولا تتعارض مع الرسمية.
+3. **`DocReader-1.0.0-release-unsigned.apk`:** نسخة غير موقّعة أُزيلت من أصول Release `v1.0.0` واستُبدلت بـ `DocReader-1.0.0-release.apk` الموقّعة رسميًا.
+
+**خطوة الانتقال الوحيدة المطلوبة:** احذف النسخة القديمة الموقّعة بمفتاح مختلف **مرة واحدة فقط**، ثم ثبّت `DocReader-1.0.0-release.apk` الرسمي. ملفاتك على الجهاز لا تُحذف لأن التطبيق لا ينقلها ولا ينسخها (SAF فقط)، وبعدها ستعمل كل التحديثات المستقبلية الموقّعة بـ `docreader-release` فوق التطبيق مباشرةً دون حذف.
+

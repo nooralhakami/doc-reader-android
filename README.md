@@ -32,8 +32,21 @@
 | متطلبات النظام | Android 8.0 (`API 26`) – Android 16 (`API 36`) |
 | حجم `release` الموقّع | **`4,129,167 bytes` (`3.94 MB`)** |
 | SHA-256 (`release`) | `ec49f935f325c0739eeedc52eecd970828825f6e0c74799a48f546885dcc243a` |
+| ملف المفتاح / الـ Alias | `docreader-release.jks` (خارج المستودع) · Alias: **`docreader-release`** |
+| DN للشهادة الرسمية | `CN=DocReader, OU=Mobile, O=NoorAlhakami, L=Riyadh, ST=Riyadh, C=SA` |
+| Certificate SHA-256 | **`923f847516b08b38874e8379007df4e89bf9688e64a60667894d9ff5e5adffb6`** |
+| Certificate SHA-1 | `0566015d697e6e388ce764937f5217d8ab9e4e68` |
 | التوقيع | APK Signature Scheme v2 + v3 (RSA-2048) |
 | الأذونات الشبكية/التخزينية | **لا يوجد** |
+
+> ⚠️ **تحذير مهم — توحيد مفتاح التوقيع:** **لا تثبّت نسخة موقّعة بمفتاح مختلف.**  
+> كل مسارات البناء (`:app` Gradle، و`build.sh`، وGitHub Actions CI، و`release-assets.yml`) موحّدة ومقيّدة بفحص [`scripts/verify_release_apk.sh`](scripts/verify_release_apk.sh) للتحقق من بصمة الشهادة الرسمية أعلاه حتى يتثبّت كل تحديث فوق السابق مباشرةً دون حذف أو خطأ «حزمة التثبيت لا تطابق».  
+> **النسخ السابقة بمفاتيح مختلفة (وخطوة الانتقال الوحيدة):**  
+> 1. نموذج Java/`build.sh` القديم (`816a954` / `9676e2f` — حزمة `com.nooralhakami.docreader`، alias `docreader`، DN `CN=DocReader, O=Noor, C=SA`، بصمة APK `565cfcb9d0726089c59d53ea6a0ef6f77ae7a9eee333cbde0af57b13e0e3b587`).  
+> 2. نسخ `debug` العابرة الموقّعة بشهادة `CN=Android Debug` (ملاحظة: نسخة Gradle `:app` debug تحمل معرّف `com.nooralhakami.docreader.debug` فتُثبّت بجانب الرسمية دون تعارض، لكن نسختي `debug` من جهازين مختلفين تتعارضان).  
+> 3. نسخة `DocReader-1.0.0-release-unsigned.apk` غير الموقّعة (أُزيلت من أصول Release `v1.0.0`).  
+> **خطوة الانتقال الوحيدة:** إلغاء تثبيت أي نسخة قديمة موقّعة بمفتاح مختلف **مرة واحدة فقط**، ثم تثبيت `DocReader-1.0.0-release.apk` الرسمي. ملفاتك (PDF/MD/TXT) لا تُمس لأن التطبيق يقرؤها في مكانها عبر SAF؛ وبعدها ستعمل كل التحديثات القادمة مباشرةً فوق التطبيق.
+
 
 ## البناء والتشغيل (للتطوير عبر أداة Rea أو محليًا)
 

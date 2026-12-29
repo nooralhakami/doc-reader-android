@@ -9,6 +9,14 @@ on:
         description: 'Release tag to attach APKs to (e.g. v1.0.0)'
         required: true
         default: 'v1.0.0'
+      staged_ref:
+        description: 'Optional temporary orphan branch (must start with tmp/) carrying pre-signed DocReader-<version>-release.apk'
+        required: false
+        default: ''
+      expected_sha256:
+        description: 'Optional expected SHA-256 for staged APK verification'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -16,6 +24,7 @@ permissions:
 jobs:
   attach-release-apks:
     name: Build APKs & Upload to GitHub Release
+    if: ${{ inputs.staged_ref == '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -58,7 +67,7 @@ jobs:
             echo "KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No RELEASE_KEYSTORE_BASE64 secret configured; building unsigned release + debug-signed APK."
+            echo "No RELEASE_KEYSTORE_BASE64 secret configured."
             echo "signed=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -69,47 +78,136 @@ jobs:
           KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
 
-      - name: Audit permissions & size, prepare assets and checksums
-        id: pkg
+      - name: Verify APK permissions, size & canonical signing certificate
         run: |
           VERSION="${{ steps.meta.outputs.version }}"
           SIGNED="${{ steps.keystore.outputs.signed }}"
           DEBUG_SRC="app/build/outputs/apk/debug/app-debug.apk"
           REL_SRC=$(ls app/build/outputs/apk/release/app-release*.apk | head -n 1)
-          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort | tail -n 1)
 
-          "$AAPT2" dump permissions "$REL_SRC" | tee permissions.txt
-          if grep -qE "android.permission.(INTERNET|ACCESS_NETWORK_STATE|REQUEST_INSTALL_PACKAGES|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE)" permissions.txt; then
-            echo "ERROR: Forbidden permission detected in release APK!"
-            exit 1
-          fi
-
-          SIZE_BYTES=$(stat -c%s "$REL_SRC")
-          MAX_BYTES=$((15 * 1024 * 1024))
-          if [ "$SIZE_BYTES" -gt "$MAX_BYTES" ]; then
-            echo "ERROR: Release APK exceeds 15 MB ($SIZE_BYTES bytes)!"
-            exit 1
+          if [ "$SIGNED" = "true" ]; then
+            ./scripts/verify_release_apk.sh "$REL_SRC"
+          else
+            ./scripts/verify_release_apk.sh "$REL_SRC" --allow-unsigned
           fi
 
           mkdir -p "$RUNNER_TEMP/release-assets"
-          DEBUG_OUT="$RUNNER_TEMP/release-assets/DocReader-${VERSION}-debug.apk"
-          cp "$DEBUG_SRC" "$DEBUG_OUT"
+          cp "$DEBUG_SRC" "$RUNNER_TEMP/release-assets/DocReader-${VERSION}-debug.apk"
           if [ "$SIGNED" = "true" ]; then
             REL_OUT="$RUNNER_TEMP/release-assets/DocReader-${VERSION}-release.apk"
+            cp "$REL_SRC" "$REL_OUT"
+            (
+              cd "$RUNNER_TEMP/release-assets"
+              sha256sum "DocReader-${VERSION}-release.apk" > SHA256SUMS.txt
+              echo "# Signing Certificate SHA-256 (alias: docreader-release): 923f847516b08b38874e8379007df4e89bf9688e64a60667894d9ff5e5adffb6" >> SHA256SUMS.txt
+            )
+            cat "$RUNNER_TEMP/release-assets/SHA256SUMS.txt"
           else
-            REL_OUT="$RUNNER_TEMP/release-assets/DocReader-${VERSION}-release-unsigned.apk"
+            cp "$REL_SRC" "$RUNNER_TEMP/release-assets/DocReader-${VERSION}-release-unsigned.apk"
           fi
-          cp "$REL_SRC" "$REL_OUT"
 
-          (cd "$RUNNER_TEMP/release-assets" && sha256sum *.apk > SHA256SUMS.txt)
-          cat "$RUNNER_TEMP/release-assets/SHA256SUMS.txt"
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-build-${{ steps.meta.outputs.tag }}
+          path: ${{ runner.temp }}/release-assets/*
+          retention-days: 14
 
-      - name: Upload assets to GitHub Release
+      - name: Upload signed APK to GitHub Release (only when canonical keystore is configured)
+        if: ${{ steps.keystore.outputs.signed == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
+          VERSION="${{ steps.meta.outputs.version }}"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
             gh release create "$TAG" --title "DocReader ${TAG}" --generate-notes
           fi
-          gh release upload "$TAG" "$RUNNER_TEMP/release-assets/"* --clobber
+          gh release delete-asset "$TAG" "DocReader-${VERSION}-release-unsigned.apk" --yes >/dev/null 2>&1 || true
+          gh release delete-asset "$TAG" "DocReader-${VERSION}-debug.apk" --yes >/dev/null 2>&1 || true
+          gh release upload "$TAG" \
+            "$RUNNER_TEMP/release-assets/DocReader-${VERSION}-release.apk" \
+            "$RUNNER_TEMP/release-assets/SHA256SUMS.txt" \
+            --clobber
+
+      - name: Skip public Release upload when keystore secret is missing
+        if: ${{ steps.keystore.outputs.signed != 'true' }}
+        run: |
+          echo "::warning::No RELEASE_KEYSTORE_BASE64 secret configured; unsigned/debug APKs were saved ONLY as workflow artifacts and NOT uploaded to the public GitHub Release so signature consistency is preserved."
+
+  attach-staged-apk:
+    name: Verify & Attach Pre-Signed Staged APK
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.staged_ref != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository scripts
+        uses: actions/checkout@v4
+
+      - name: Validate staged_ref safety
+        run: |
+          STAGED_REF="${{ inputs.staged_ref }}"
+          case "$STAGED_REF" in
+            tmp/*)
+              echo "Validated temporary staged ref: $STAGED_REF"
+              ;;
+            *)
+              echo "ERROR: staged_ref must start with 'tmp/' (got: $STAGED_REF)" >&2
+              exit 1
+              ;;
+          esac
+
+      - name: Set up Android build-tools (for aapt2 & apksigner)
+        run: |
+          SDKM=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | sort | tail -n 1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "build-tools;36.0.0"
+
+      - name: Extract and strictly verify staged signed APK
+        run: |
+          TAG="${{ inputs.tag }}"
+          VERSION="${TAG#v}"
+          STAGED_REF="${{ inputs.staged_ref }}"
+          APK_NAME="DocReader-${VERSION}-release.apk"
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          git fetch --depth=1 origin "$STAGED_REF"
+          git show "FETCH_HEAD:${APK_NAME}" > "$RUNNER_TEMP/release-assets/${APK_NAME}"
+
+          VERIFY_ARGS=("$RUNNER_TEMP/release-assets/${APK_NAME}")
+          if [ -n "${{ inputs.expected_sha256 }}" ]; then
+            VERIFY_ARGS+=(--expected-sha256 "${{ inputs.expected_sha256 }}")
+          fi
+          ./scripts/verify_release_apk.sh "${VERIFY_ARGS[@]}"
+
+          (
+            cd "$RUNNER_TEMP/release-assets"
+            sha256sum "$APK_NAME" > SHA256SUMS.txt
+            echo "# Signing Certificate SHA-256 (alias: docreader-release): 923f847516b08b38874e8379007df4e89bf9688e64a60667894d9ff5e5adffb6" >> SHA256SUMS.txt
+          )
+          cat "$RUNNER_TEMP/release-assets/SHA256SUMS.txt"
+
+      - name: Replace stale Release assets and upload verified signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ inputs.tag }}"
+          VERSION="${TAG#v}"
+          APK_NAME="DocReader-${VERSION}-release.apk"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "DocReader ${TAG}" --generate-notes
+          fi
+          gh release delete-asset "$TAG" "DocReader-${VERSION}-release-unsigned.apk" --yes >/dev/null 2>&1 || true
+          gh release delete-asset "$TAG" "DocReader-${VERSION}-debug.apk" --yes >/dev/null 2>&1 || true
+          gh release upload "$TAG" \
+            "$RUNNER_TEMP/release-assets/${APK_NAME}" \
+            "$RUNNER_TEMP/release-assets/SHA256SUMS.txt" \
+            --clobber
+
+      - name: Delete temporary staged branch
+        if: always()
+        run: |
+          STAGED_REF="${{ inputs.staged_ref }}"
+          case "$STAGED_REF" in
+            tmp/*)
+              git push origin --delete "$STAGED_REF" || true
+              ;;
+          esac

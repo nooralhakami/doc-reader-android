@@ -9,6 +9,8 @@
   "downloadPageUrl": "https://nooralhakami.github.io/doc-reader-android/",
   "sha256": "ec49f935f325c0739eeedc52eecd970828825f6e0c74799a48f546885dcc243a",
   "sizeBytes": 4129167,
+  "signingKeyAlias": "docreader-release",
+  "signingCertSha256": "923f847516b08b38874e8379007df4e89bf9688e64a60667894d9ff5e5adffb6",
   "forceUpdate": false,
   "publishedAt": "2026-12-29",
   "releaseNotesAr": "الإصدار 1.0.0 (قارئ الوثائق): تطبيق مجاني عربي RTL بلا إعلانات ولا حسابات ولا إذن إنترنت (3.94 MB فقط). يدعم PDF وMarkdown وTXT، مع تحسينات Material 3 Expressive، وخط حتى 200%، ودعم TalkBack، وألوان ديناميكية اختيارية (أندرويد 12+)، وانتقالات خفيفة، وأساس آمن لآلية التحديث الاختياري/الإجباري المعطّل افتراضيًا.",

@@ -58,24 +58,16 @@ jobs:
           KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: ./gradlew :app:assembleDebug :app:assembleRelease --stacktrace
 
-      - name: Verify APK permissions (zero INTERNET / storage) & size (< 15 MB)
+      - name: Verify APK permissions, size (< 15 MB) & canonical signing certificate
         run: |
           DEBUG_APK="app/build/outputs/apk/debug/app-debug.apk"
           REL_APK=$(ls app/build/outputs/apk/release/app-release*.apk | head -n 1)
           echo "Debug APK: $DEBUG_APK ($(stat -c%s "$DEBUG_APK") bytes)"
           echo "Release APK: $REL_APK ($(stat -c%s "$REL_APK") bytes)"
-          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 | sort | tail -n 1)
-          echo "=== Permissions in Release APK ==="
-          "$AAPT2" dump permissions "$REL_APK" | tee permissions.txt
-          if grep -qE "android.permission.(INTERNET|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|MANAGE_EXTERNAL_STORAGE)" permissions.txt; then
-            echo "ERROR: Forbidden permission found!"
-            exit 1
-          fi
-          SIZE_BYTES=$(stat -c%s "$REL_APK")
-          MAX_BYTES=$((15 * 1024 * 1024))
-          if [ "$SIZE_BYTES" -gt "$MAX_BYTES" ]; then
-            echo "ERROR: Release APK exceeds 15 MB ($SIZE_BYTES bytes)!"
-            exit 1
+          if [ "${{ steps.keystore.outputs.has_keystore }}" = "true" ]; then
+            ./scripts/verify_release_apk.sh "$REL_APK"
+          else
+            ./scripts/verify_release_apk.sh "$REL_APK" --allow-unsigned
           fi
           cp "$DEBUG_APK" "$RUNNER_TEMP/DocReader-1.0.0-debug.apk"
           cp "$REL_APK" "$RUNNER_TEMP/DocReader-1.0.0-release.apk"
