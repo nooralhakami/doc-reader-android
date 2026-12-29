@@ -138,8 +138,4 @@ jobs:
           ram-size: ${{ matrix.ram }}
           emulator-options: ${{ matrix.options }}
           disable-animations: true
-          script: |
-            if [ "${{ matrix.api-level }}" = "33" ]; then
-              adb shell settings put system font_scale 2.0 || true
-            fi
-            ./gradlew :app:connectedDebugAndroidTest --stacktrace
+          script: ./scripts/run_instrumented.sh ${{ matrix.api-level }}

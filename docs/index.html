@@ -1,73 +1,337 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>قارئ الوثائق DocReader — تحميل</title>
-<meta name="description" content="قارئ وثائق أندرويد خفيف: PDF وWord وExcel وMarkdown وغيرها، دون إعلانات أو حسابات.">
-<style>
-:root{--bg:#fffbf2;--ink:#1c1b17;--accent:#1b6b3a;--card:#fff;--muted:#6b6659}
-@media(prefers-color-scheme:dark){:root{--bg:#121212;--ink:#e8e3d8;--accent:#8fcb9b;--card:#1e1e1e;--muted:#a49c8c}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
-.wrap{max-width:760px;margin:0 auto;padding:32px 20px 64px}
-.hero{text-align:center;padding:24px 0 8px}
-.hero img{width:112px;height:112px;border-radius:24px}
-h1{margin:12px 0 4px;font-size:34px}.sub{color:var(--muted);margin:0}
-.dl{display:inline-block;margin:24px 0 8px;background:var(--accent);color:#fff;text-decoration:none;
-  font-size:20px;font-weight:700;padding:16px 44px;border-radius:16px}
-.ver{color:var(--muted);font-size:14px}
-.card{background:var(--card);border:1px solid #0002;border-radius:16px;padding:18px 22px;margin:18px 0}
-.card h2{margin:0 0 8px;font-size:20px}
-ul{margin:0;padding-inline-start:22px}
-code{direction:ltr;display:inline-block;word-break:break-all;font-size:12px}
-footer{text-align:center;color:var(--muted);font-size:14px;margin-top:32px}
-a{color:var(--accent)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>قارئ الوثائق (DocReader) — تحميل مجاني لأندرويد</title>
+  <meta name="description" content="قارئ PDF وMarkdown وTXT مجاني وخفيف لأندرويد، عربي RTL أولًا، دون إعلانات أو حسابات أو إذن إنترنت.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <style>
+    :root {
+      --bg: #f6f3eb;
+      --surface: #fffdf8;
+      --surface-alt: #ece6d8;
+      --ink: #1a211d;
+      --muted: #4f5b54;
+      --accent: #155d47;
+      --accent-ink: #ffffff;
+      --accent-soft: #dcebe5;
+      --border: #d9d1c1;
+      --ok: #155d47;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111613;
+        --surface: #18201c;
+        --surface-alt: #222c27;
+        --ink: #eef2ef;
+        --muted: #a6b4ac;
+        --accent: #6ec4a3;
+        --accent-ink: #0a2018;
+        --accent-soft: #1d362d;
+        --border: #2a3731;
+        --ok: #6ec4a3;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    .hero {
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 22px 28px;
+      margin-bottom: 20px;
+    }
+    .hero img {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      display: block;
+      margin: 0 auto 14px;
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.25;
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 auto 22px;
+      max-width: 560px;
+      font-size: 16px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border);
+    }
+    .meta-line {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+    }
+    .grid .card { margin: 0; }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+    ul, ol {
+      margin: 0;
+      padding-inline-start: 22px;
+    }
+    li { margin-bottom: 6px; }
+    .sha-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+    .sha-box code {
+      flex: 1 1 260px;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+    }
+    .copy-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .copy-status {
+      font-size: 13px;
+      color: var(--ok);
+      margin-top: 6px;
+      min-height: 20px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .note {
+      font-size: 14px;
+      color: var(--muted);
+      border-inline-start: 3px solid var(--accent);
+      padding-inline-start: 12px;
+      margin-top: 12px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 28px;
+    }
+    a { color: var(--accent); }
+    .ltr { direction: ltr; unicode-bidi: embed; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <img src="icon.png" alt="أيقونة قارئ الوثائق">
-    <h1>قارئ الوثائق</h1>
-    <p class="sub">DocReader — يفتح ملفاتك من واتساب ومدير الملفات، دون إعلانات أو حسابات</p>
-    <a class="dl" id="dl" href="https://github.com/nooralhakami/doc-reader-android/releases/latest">تنزيل لأندرويد</a>
-    <div class="ver" id="ver">أندرويد 8 فأحدث</div>
-  </div>
+  <main class="wrap">
+    <section class="hero" aria-label="تعريف التطبيق والتحميل">
+      <img src="./icon.svg" alt="أيقونة قارئ الوثائق DocReader" width="96" height="96">
+      <div class="pill">مجاني 100% · دون إنترنت · بلا إعلانات · بلا حسابات</div>
+      <h1>قارئ الوثائق — DocReader</h1>
+      <p class="sub">قارئ خفيف وسريع لملفات PDF وMarkdown وTXT على أندرويد، مصمّم للعربية RTL أولًا وللأجهزة الضعيفة، دون أي تتبّع أو أذونات شبكة.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="dl-btn" href="https://github.com/nooralhakami/doc-reader-android/releases/download/v1.0.0/DocReader-1.0.0-release.apk">تحميل APK (<span id="btn-ver">v1.0.0</span> · <span id="btn-size">3.94 MB</span>)</a>
+        <a class="btn btn-secondary" href="https://github.com/nooralhakami/doc-reader-android/releases/tag/v1.0.0">صفحة الإصدار على GitHub</a>
+      </div>
+      <div class="meta-line" id="ver-meta">الإصدار 1.0.0 · أندرويد 8.0 فأحدث · بصفر إذن إنترنت · تاريخ النشر: 2026-12-29</div>
+    </section>
 
-  <div class="card"><h2>الأنواع المدعومة</h2>
-    <p>PDF · Word (DOCX/DOC) · Excel (XLSX/XLS) · PowerPoint (PPTX/PPT) · EPUB · ODT/ODS/ODP · HTML · RTF · Markdown · TXT/LOG · CSV/TSV · JSON/YAML · XML · كود · صور</p>
-  </div>
+    <section class="grid" aria-label="المزايا الأساسية">
+      <article class="card">
+        <h3>📄 PDF سريع وخفيف</h3>
+        <p>تمرير متصل أو صفحة واحدة، تكبير حتى 500%، وضع ليلي يحافظ على ألوان الصور، فهرس، بحث عربي، وإشارات مرجعية.</p>
+      </article>
+      <article class="card">
+        <h3>📝 Markdown متكامل</h3>
+        <p>عرض منسّق أو خام أو منقسم، جداول، مهام، كود مع زر نسخ، فهرس عناوين، وحجب الصور الخارجية تلقائيًا دون إنترنت.</p>
+      </article>
+      <article class="card">
+        <h3>📃 ملفات TXT كبيرة</h3>
+        <p>كشف تلقائي للترميز (UTF-8 / Windows-1256 / ISO-8859-6)، قراءة ملفات 20 MB+ بسلاسة، 4 مظاهر، وخط وتباعد مريحان.</p>
+      </article>
+    </section>
 
-  <div class="card"><h2>المميزات</h2><ul>
-    <li>Markdown احترافي بخط Cairo وفهرس عناوين واتجاه عربي</li>
-    <li>PDF بتمرير عمودي مستمر وألوان صور ثابتة في الوضع الليلي وعرض أفقي كامل</li>
-    <li>تحرير وحفظ في المكان، بحث واستبدال، تحويل على الجهاز</li>
-    <li>CSV جدولًا وJSON شجرة وكود ملوّن، وفتح مجلد كامل</li>
-    <li>تحديث تلقائي وبحث عن تحديثات من داخل التطبيق</li>
-    <li>خفيف، دون إعلانات أو حسابات، والإنترنت لبحث التحديثات فقط</li>
-  </ul></div>
+    <section class="card">
+      <h2>التحقق من الملف (SHA-256)</h2>
+      <p style="margin:0 0 6px;">تأكد من سلامة ملف <span class="ltr"><code>DocReader-1.0.0-release.apk</code></span> بمقارنة بصمته قبل التثبيت:</p>
+      <div class="sha-box">
+        <code id="sha-value">ec49f935f325c0739eeedc52eecd970828825f6e0c74799a48f546885dcc243a</code>
+        <button type="button" class="copy-btn" id="copy-sha-btn">نسخ البصمة</button>
+      </div>
+      <div class="copy-status" id="copy-status" role="status" aria-live="polite"></div>
+      <p class="note">ملاحظة: يتم إرفاق ملف APK الموقّع بأصول إصدار GitHub Release عبر سير العمل الآلي <code>release-assets.yml</code>. إذا لم يظهر الملف فورًا في رابط التحميل المباشر، تحقّق من صفحة الإصدار على GitHub أو من ملف <code>update.json</code>.</p>
+    </section>
 
-  <div class="card"><h2>جديد هذا الإصدار</h2><p id="notes">—</p>
-    <p class="ver">بصمة SHA-256: <code id="sha">—</code></p>
-  </div>
+    <section class="card">
+      <h2>متطلبات التشغيل والخصوصية</h2>
+      <div class="badge-row">
+        <span class="badge">Android 8.0 (API 26) فأحدث</span>
+        <span class="badge">RAM: 2 GB فأكثر</span>
+        <span class="badge">الحجم: 3.94 MB (4,129,167 بايت)</span>
+        <span class="badge">إذن INTERNET: غير موجود</span>
+        <span class="badge">إذن التخزين الشامل: غير موجود</span>
+        <span class="badge">التتبّع والإعلانات: صفر</span>
+      </div>
+      <p class="note">التطبيق يقرأ ملفاتك عبر منتقي النظام الآمن (SAF) دون نسخها أو نقلها، ولا يتصل بأي خادم. فحص التحديثات معطّل افتراضيًا ويعتمد على اختيارك اليدوي عبر المتصفح أو فحص ملف <code>update.json</code> محلي.</p>
+    </section>
 
-  <div class="card"><h2>التثبيت</h2><ul>
-    <li>نزّل ملف APK ثم افتحه ووافق على التثبيت من هذا المصدر عند طلب أندرويد.</li>
-    <li>التحديثات بعدها من داخل التطبيق: زر «البحث عن تحديثات» أو تلقائيًا عند الفتح.</li>
-  </ul></div>
+    <section class="card">
+      <h2>خطوات التثبيت اليدوي على أندرويد</h2>
+      <ol>
+        <li>اضغط زر <strong>تحميل APK</strong> أعلاه لتنزيل الملف على جهازك.</li>
+        <li>افتح الملف من الإشعارات أو مدير الملفات.</li>
+        <li>عند طلب أندرويد، وافق على خيار <strong>«السماح من هذا المصدر»</strong> للمتصفح أو مدير الملفات لمرة واحدة.</li>
+        <li>اضغط <strong>تثبيت</strong> ثم افتح «قارئ الوثائق» وابدأ باختيار ملف PDF أو MD أو TXT أو ربط مجلد.</li>
+      </ol>
+    </section>
 
-  <footer>المستودع: <a href="https://github.com/nooralhakami/doc-reader-android">github.com/nooralhakami/doc-reader-android</a></footer>
-</div>
-<script>
-fetch("https://raw.githubusercontent.com/nooralhakami/doc-reader-android/main/update.json")
-  .then(r => r.json())
-  .then(j => {
-    if (j.apkUrl) document.getElementById("dl").href = j.apkUrl;
-    document.getElementById("ver").textContent =
-      "الإصدار " + j.latestVersion + " · أندرويد 8 فأحدث";
-    if (j.releaseNotes) document.getElementById("notes").textContent = j.releaseNotes;
-    if (j.sha256) document.getElementById("sha").textContent = j.sha256;
-  }).catch(() => {});
-</script>
+    <section class="card">
+      <h2>سجل الإصدارات</h2>
+      <h3>الإصدار 1.0.0 — 2026-12-29</h3>
+      <p id="release-notes" style="margin:0 0 8px;">الإصدار 1.0.0 (قارئ الوثائق): تطبيق مجاني عربي RTL بلا إعلانات ولا حسابات ولا إذن إنترنت (3.94 MB فقط). يدعم PDF وMarkdown وTXT، مع تحسينات Material 3 Expressive، وخط حتى 200%، ودعم TalkBack، وألوان ديناميكية اختيارية (أندرويد 12+)، وانتقالات خفيفة، وأساس آمن لآلية التحديث الاختياري/الإجباري المعطّل افتراضيًا.</p>
+      <ul>
+        <li>تحسينات واجهة Material 3 Expressive: استبدال <code>TabRow</code> المتقادم بـ <code>PrimaryTabRow</code> / <code>PrimaryScrollableTabRow</code>، شارة أوفلاين واضحة، وعناوين/صفوف محسّنة لـ TalkBack.</li>
+        <li>أساس تحديث اختياري وإجباري آمن في وحدة <code>:core</code> دون كسر وعد صفر إذن إنترنت افتراضيًا (راجع <a href="./update.json">update.json</a>).</li>
+        <li>مظهر الورق والسيبيا والليلي والأسود الحقيقي، مع دعم الأرقام العربية الهندية أو الغربية.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p style="margin:0;">لا كوكيز · لا تحليلات · لا ملفات خارجية · <a href="https://github.com/nooralhakami/doc-reader-android">الشيفرة المصدرية على GitHub</a></p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById("copy-sha-btn");
+      var shaEl = document.getElementById("sha-value");
+      var statusEl = document.getElementById("copy-status");
+      if (copyBtn && shaEl) {
+        copyBtn.addEventListener("click", function () {
+          var text = (shaEl.textContent || "").trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              statusEl.textContent = "تم نسخ بصمة SHA-256 إلى الحافظة.";
+            }).catch(function () {
+              statusEl.textContent = "حدّد البصمة أعلاه وانسخها يدويًا.";
+            });
+          } else {
+            statusEl.textContent = "حدّد البصمة أعلاه وانسخها يدويًا.";
+          }
+        });
+      }
+
+      fetch("./update.json", { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data) return;
+          var url = data.downloadUrl || data.apkUrl;
+          if (url) document.getElementById("dl-btn").href = url;
+          if (data.latestVersion) {
+            document.getElementById("btn-ver").textContent = "v" + data.latestVersion;
+            var datePart = data.publishedAt ? " · تاريخ النشر: " + data.publishedAt : "";
+            document.getElementById("ver-meta").textContent =
+              "الإصدار " + data.latestVersion + " · أندرويد 8.0 فأحدث · بصفر إذن إنترنت" + datePart;
+          }
+          if (data.sizeBytes) {
+            var mb = (data.sizeBytes / (1024 * 1024)).toFixed(2);
+            document.getElementById("btn-size").textContent = mb + " MB";
+          }
+          if (data.sha256) shaEl.textContent = data.sha256;
+          var notes = data.releaseNotesAr || data.releaseNotes;
+          if (notes) document.getElementById("release-notes").textContent = notes;
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>

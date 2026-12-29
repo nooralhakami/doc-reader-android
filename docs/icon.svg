@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="DocReader Icon">
+  <rect width="128" height="128" rx="28" fill="#155D47"/>
+  <rect x="28" y="20" width="72" height="88" rx="10" fill="#FBF8F1"/>
+  <path d="M74 20h14v32l-7-6-7 6V20z" fill="#D98A2B"/>
+  <rect x="40" y="42" width="26" height="6" rx="3" fill="#155D47" opacity="0.9"/>
+  <rect x="40" y="58" width="48" height="6" rx="3" fill="#2A3A34" opacity="0.72"/>
+  <rect x="40" y="72" width="44" height="6" rx="3" fill="#2A3A34" opacity="0.58"/>
+  <rect x="40" y="86" width="32" height="6" rx="3" fill="#155D47" opacity="0.5"/>
+</svg>
