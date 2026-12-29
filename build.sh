@@ -62,7 +62,7 @@ FINAL="${DOCREADER_OUT:-$HOME/workspace/your_files/pdf-reader-app}/DocReader-1.0
 CERT_OUT=$("$BT/apksigner" verify --verbose --print-certs "$FINAL")
 echo "$CERT_OUT"
 if [ "${ALLOW_NEW_KEYSTORE:-0}" != "1" ]; then
-  ACTUAL_CERT=$(printf '%s\n' "$CERT_OUT" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/ {print tolower($2)}' | tr -d ' \r')
+  ACTUAL_CERT=$(printf '%s\n' "$CERT_OUT" | awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' | tr -d ' \r')
   if [ "$ACTUAL_CERT" != "$EXPECTED_CERT_SHA256" ]; then
     echo "ERROR: Signing certificate mismatch! Expected $EXPECTED_CERT_SHA256, got $ACTUAL_CERT" >&2
     exit 1

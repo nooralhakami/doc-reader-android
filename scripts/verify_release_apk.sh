@@ -85,9 +85,9 @@ echo "=== Signature & Certificate Audit ==="
 CERT_OUT=$("$APKSIGNER" verify --verbose --print-certs "$APK_PATH")
 echo "$CERT_OUT"
 
-ACTUAL_CERT_SHA256=$(printf '%s\n' "$CERT_OUT" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/ {print tolower($2)}' | tr -d ' \r')
+ACTUAL_CERT_SHA256=$(printf '%s\n' "$CERT_OUT" | awk '/certificate SHA-256 digest:/ {print tolower($NF); exit}' | tr -d ' \r')
 if [ -z "$ACTUAL_CERT_SHA256" ]; then
-  echo "ERROR: Could not extract Signer #1 certificate SHA-256 digest!" >&2
+  echo "ERROR: Could not extract signer certificate SHA-256 digest!" >&2
   exit 1
 fi
 if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
