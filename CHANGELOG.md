@@ -2,15 +2,29 @@
 
 All notable changes to **DocReader Android (قارئ الوثائق)** are documented here.
 
-## [1.0.0] - 2026-12-28
+## [1.0.0] - 2026-12-29 (Material 3 Expressive, Download Site & Update Foundation)
 
-### Added
+### Added & Improved
+- **Material 3 Expressive (2027) UI polish** (`material3:1.4.0`, zero extra dependencies):
+  - Replaced deprecated `TabRow` in `LibraryScreen` with `PrimaryTabRow` (and `PrimaryScrollableTabRow` automatically at `fontScale >= 1.4f` up to `200%`) with rounded `TabRowDefaults.PrimaryIndicator`.
+  - Added `DocReaderExpressiveShapes` and Arabic-friendly `DocReaderTypography` in `ReaderTheme.kt`.
+  - Added opt-in **Dynamic Color** on Android 12+ (`useDynamicColor = false` by default to preserve Paper/Sepia/Night/True Black consistency).
+  - Added **Expressive Motion** toggle (`useExpressiveMotion = true` by default) controlling lightweight `180 ms` tab transitions for 2 GB RAM devices.
+  - Added TalkBack `heading()` semantics on section titles, `mergeDescendants = true` on cards and document row info areas (action buttons remain independently focusable at `>= 48 dp`), tonal offline pill badge, and Updates & About header icon.
+- **Privacy-first optional & forced update foundation** (zero `INTERNET`, zero `REQUEST_INSTALL_PACKAGES` in `:app`):
+  - Pure-Kotlin `:core` `SemanticVersion`, `UpdateManifest`, `UpdateManifestParser`, and `UpdatePolicyEvaluator` (`DisabledByPrivacyDefault`, `UpToDate`, `OptionalUpdate`, `ForcedUpdate`) with 7 unit tests.
+  - `UpdatesBottomSheet`, `OptionalUpdateDialog`, and `ForcedUpdateDialog` (opt-in OFF by default, browser `ACTION_VIEW` + local SAF `update.json` inspection, SHA-256 copy button, no silent forcing).
+  - Synced `update.json` and `docs/update.json` with verified `v1.0.0` release APK SHA-256 and canonical + legacy fields.
+- **Arabic RTL download site (`docs/`):**
+  - Self-contained `docs/index.html`, `docs/icon.svg`, `docs/update.json`, and `docs/.nojekyll` with zero tracking, zero ads, zero external CDNs, SHA-256 copy button, requirements, sideload instructions, and changelog.
+- **CI & Release automation:**
+  - Fixed all 4 emulator matrix jobs by extracting inline shell commands into `scripts/run_instrumented.sh`.
+  - Added `.github/workflows/release-assets.yml` (`contents: write`) to build APKs on GitHub Actions runners and attach them + `SHA256SUMS.txt` to GitHub Releases without storing secrets in the repo.
+- **Documentation:**
+  - Added `docs/UI_2027_AUDIT.md` and `docs/UPDATE_MECHANISM.md`; updated `README.md` and `docs/TEST_REPORT.md`.
+
+### Baseline (2026-12-28)
 - **Zero-permission offline architecture:** zero `INTERNET` permission, zero storage permissions (SAF only), zero ads/analytics/accounts/Firebase, `largeHeap="false"`.
 - **Arabic-first (RTL) experience:** automatic direction detection + manual RTL/LTR override, Arabic-Indic (`٠-٩`) / Western (`0-9`) digit toggle, diacritic/Alef/presentation-form search normalization, BiDi punctuation isolation, full Arabic & English string resources.
-- **Library screen:** instant cold start from Room cache, Continue Reading row, Recents / Folders / Favorites / Collections tabs, filename search, SAF file & folder pickers (never copies or moves user files).
-- **External intents:** `ACTION_VIEW` and `ACTION_SEND` share-sheet support for PDF, Markdown (`.md`, `.markdown`), and TXT.
-- **PDF Reader:** platform `PdfRenderer` (0 KB APK cost) with bounded `RGB_565` LRU cache (`min(32 MB, maxHeap/8)`), continuous vertical scroll & single-page `HorizontalPager`, pinch zoom up to 500% + double-tap zoom + fit-width/fit-page, image-safe night inversion `ColorMatrix`, lazy `PdfBox-Android` outline (TOC) & Arabic-normalized search with graceful render-only degradation on huge PDFs, bookmarks, exact restore, page jump, thumbnail slider, and extract/copy/share text dialog.
-- **Markdown Reader:** CommonMark + GFM (`commonmark-java 0.33.0`) with tables, strikethrough, task lists, horizontal-scroll monospace fenced code + copy button, block quotes, downsampled local images (remote URLs blocked offline), tap-only external browser links, Rendered / Raw / Split modes, Raw line wrap toggle, heading TOC, search, and bookmarks.
-- **Plain Text Reader:** pure-Kotlin `EncodingDetector` (UTF-8/16/32 BOM, strict UTF-8, Windows-1256, ISO-8859-6, Windows-1252) + manual override + broken-encoding banner, `ChunkedTextIndex` sparse line-offset reader for 20 MB+ files, font family/size/line spacing/margins/justification, 4 themes (Paper, Sepia, Night, True Black), search, Jump to Line, and bookmarks.
-- **Shared controls & accessibility:** edge vertical-drag brightness gesture, Keep Screen On, page-turn animation toggle, native `SelectionContainer` copy/share, TalkBack labels, 48 dp touch targets, system font scale up to 200%.
-- **Testing & CI:** 7 deterministic test fixtures, `:core` unit tests, multi-API Robolectric tests (API 26/30/33/35, Arabic locale, 200% font scale, < 256 MB memory ceiling), instrumented UI test suite, and GitHub Actions CI/CD workflow with permission/size gates and emulator matrix.
+- **Library, PDF, Markdown & TXT readers:** Room cache, Continue Reading, Folders/Favorites/Collections, SAF pickers, `PdfRenderer` + bounded `RGB_565` LRU cache + `PdfBox-Android` lazy outline/search, CommonMark + GFM (`commonmark-java 0.33.0`) Rendered/Raw/Split, pure-Kotlin `EncodingDetector` + `ChunkedTextIndex` for 20 MB+ files, 4 reading themes, brightness edge gesture, Keep Screen On, TalkBack labels.
+- **Testing & CI:** 7 deterministic test fixtures, `:core` unit tests (20 tests), multi-API Robolectric tests (18 tests across API 26/30/33/35, Arabic locale, 200% font scale, < 256 MB memory ceiling), instrumented UI test suite.
