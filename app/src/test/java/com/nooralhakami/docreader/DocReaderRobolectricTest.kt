@@ -8,12 +8,16 @@ import androidx.test.core.app.ApplicationProvider
 import com.nooralhakami.docreader.core.encoding.EncodingDetector
 import com.nooralhakami.docreader.core.markdown.MarkdownBlockParser
 import com.nooralhakami.docreader.core.text.ChunkedTextIndex
+import com.nooralhakami.docreader.core.update.UpdateDecision
+import com.nooralhakami.docreader.core.update.UpdateManifestParser
+import com.nooralhakami.docreader.core.update.UpdatePolicyEvaluator
 import com.nooralhakami.docreader.data.BookmarkEntity
 import com.nooralhakami.docreader.data.CollectionEntity
 import com.nooralhakami.docreader.data.DocumentCollectionCrossRef
 import com.nooralhakami.docreader.data.DocumentEntity
 import com.nooralhakami.docreader.data.DocumentFormat
 import com.nooralhakami.docreader.data.ReaderDatabase
+import com.nooralhakami.docreader.data.ReaderPreferences
 import com.nooralhakami.docreader.reader.pdf.PdfPageCache
 import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
@@ -35,7 +39,8 @@ import java.io.File
 
 /**
  * Multi-API Robolectric verification covering:
- * - Privacy hard rules (zero INTERNET & zero broad storage permissions)
+ * - Privacy hard rules (zero INTERNET, zero REQUEST_INSTALL_PACKAGES, zero broad storage permissions)
+ * - Opt-in update defaults (OFF by default) & update.json schema evaluation
  * - Room persistence for documents, bookmarks, collections, and position restore
  * - Bounded PdfPageCache memory cap
  * - All 7 Phase 5 test fixtures (zero crashes, timing & < 256 MB memory ceiling)
@@ -70,9 +75,35 @@ class DocReaderRobolectricTest {
         val perms = pkgInfo.requestedPermissions?.toSet().orEmpty()
         assertFalse("INTERNET must NOT be present", "android.permission.INTERNET" in perms)
         assertFalse("ACCESS_NETWORK_STATE must NOT be present", "android.permission.ACCESS_NETWORK_STATE" in perms)
+        assertFalse("REQUEST_INSTALL_PACKAGES must NOT be present", "android.permission.REQUEST_INSTALL_PACKAGES" in perms)
         assertFalse("READ_EXTERNAL_STORAGE must NOT be present", "android.permission.READ_EXTERNAL_STORAGE" in perms)
         assertFalse("WRITE_EXTERNAL_STORAGE must NOT be present", "android.permission.WRITE_EXTERNAL_STORAGE" in perms)
         assertFalse("MANAGE_EXTERNAL_STORAGE must NOT be present", "android.permission.MANAGE_EXTERNAL_STORAGE" in perms)
+    }
+
+    @Test
+    fun updateDefaultsAreDisabledAndRepoUpdateJsonParses() {
+        val defaults = ReaderPreferences()
+        assertFalse("updateCheckOptIn must default to false", defaults.updateCheckOptIn)
+        assertFalse("useDynamicColor must default to false for consistent reading themes", defaults.useDynamicColor)
+        assertTrue("useExpressiveMotion should default to true (lightweight)", defaults.useExpressiveMotion)
+
+        val updateFile = File("../update.json")
+        if (updateFile.exists()) {
+            val manifest = UpdateManifestParser.parse(updateFile.readText(Charsets.UTF_8)).getOrThrow()
+            assertTrue("latestVersion must be non-blank", manifest.latestVersion.isNotBlank())
+            assertTrue("downloadUrl must use https", manifest.downloadUrl.startsWith("https://"))
+            val disabledDecision = UpdatePolicyEvaluator.evaluate(
+                currentVersion = "1.0.0",
+                currentVersionCode = 1,
+                manifest = manifest,
+                optInEnabled = false,
+            )
+            assertTrue(
+                "Policy must stay disabled when opt-in is false",
+                disabledDecision is UpdateDecision.DisabledByPrivacyDefault,
+            )
+        }
     }
 
     @Test
