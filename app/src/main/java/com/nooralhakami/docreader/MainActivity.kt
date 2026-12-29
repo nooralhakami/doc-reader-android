@@ -51,7 +51,10 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(initialValue = ReaderPreferences())
             val pendingDoc by incomingDocument.collectAsStateWithLifecycle()
 
-            DocReaderTheme(readerTheme = prefs.theme) {
+            DocReaderTheme(
+                readerTheme = prefs.theme,
+                useDynamicColor = prefs.useDynamicColor,
+            ) {
                 DocReaderNavGraph(
                     container = container,
                     pendingExternalDoc = pendingDoc,

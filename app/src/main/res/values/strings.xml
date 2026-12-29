@@ -122,4 +122,26 @@
     <string name="done">Done</string>
     <string name="reopen_file">Re-open file</string>
     <string name="progress_percent">%1$s%%</string>
+
+    <!-- Material 3 Expressive & Updates (zero-INTERNET default) -->
+    <string name="dynamic_color">Dynamic color (Android 12+)</string>
+    <string name="expressive_motion">Smooth transitions</string>
+    <string name="updates_and_about">Updates &amp; About</string>
+    <string name="installed_version">Installed version: %1$s</string>
+    <string name="updates_privacy_notice">This build has NO INTERNET permission. Update checks are disabled by default and never phone home silently.</string>
+    <string name="updates_opt_in_toggle">Enable manual update checks</string>
+    <string name="updates_open_site">Open download page in browser</string>
+    <string name="updates_check_local_json">Verify local update.json file</string>
+    <string name="updates_up_to_date">You are up to date (v%1$s).</string>
+    <string name="updates_optional_title">Optional update available</string>
+    <string name="updates_forced_title">Required update</string>
+    <string name="updates_forced_reason_min">Your installed version is below the minimum supported version (%1$s).</string>
+    <string name="updates_forced_reason_flag">This release is marked as required by the publisher.</string>
+    <string name="updates_new_version">New version: %1$s</string>
+    <string name="updates_download_browser">Download via browser</string>
+    <string name="updates_later">Later</string>
+    <string name="updates_invalid_json">Could not parse update.json. Make sure it follows the DocReader schema.</string>
+    <string name="updates_disabled_hint">Turn on manual update checks above to open the download page or inspect an update.json file.</string>
+    <string name="updates_no_browser">No browser app available to open the download link.</string>
+    <string name="sha256_label">SHA-256</string>
 </resources>

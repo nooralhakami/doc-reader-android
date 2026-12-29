@@ -71,4 +71,7 @@ data class ReaderPreferences(
     val markdownViewMode: MarkdownViewMode = MarkdownViewMode.RENDERED,
     val markdownWrapRaw: Boolean = true,
     val windowBrightness: Float = -1f, // -1f = follow system brightness
+    val useDynamicColor: Boolean = false, // Opt-in Material You on Android 12+ (API 31+)
+    val useExpressiveMotion: Boolean = true, // Lightweight transitions; toggle off for ultra-weak devices
+    val updateCheckOptIn: Boolean = false, // Privacy-first default OFF; zero INTERNET in default build
 )

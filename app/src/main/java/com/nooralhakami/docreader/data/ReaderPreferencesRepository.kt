@@ -39,54 +39,20 @@ class ReaderPreferencesRepository(private val dataStore: DataStore<Preferences>)
         val MD_VIEW_MODE = stringPreferencesKey("md_view_mode")
         val MD_WRAP_RAW = booleanPreferencesKey("md_wrap_raw")
         val BRIGHTNESS = floatPreferencesKey("window_brightness")
+        val DYNAMIC_COLOR = booleanPreferencesKey("use_dynamic_color")
+        val EXPRESSIVE_MOTION = booleanPreferencesKey("use_expressive_motion")
+        val UPDATE_OPT_IN = booleanPreferencesKey("update_check_opt_in")
     }
 
     val preferences: Flow<ReaderPreferences> = dataStore.data
         .catch { err ->
             if (err is IOException) emit(emptyPreferences()) else throw err
         }
-        .map { p ->
-            ReaderPreferences(
-                theme = enumOrDefault(p[Keys.THEME], ReaderTheme.PAPER),
-                fontChoice = enumOrDefault(p[Keys.FONT], FontChoice.SYSTEM),
-                fontSizeSp = (p[Keys.FONT_SIZE] ?: 17f).coerceIn(12f, 32f),
-                lineSpacingMultiplier = (p[Keys.LINE_SPACING] ?: 1.45f).coerceIn(1.1f, 2.2f),
-                horizontalMarginDp = (p[Keys.MARGINS] ?: 18).coerceIn(8, 48),
-                justifyText = p[Keys.JUSTIFY] ?: false,
-                keepScreenOn = p[Keys.KEEP_SCREEN_ON] ?: false,
-                pageTurnAnimation = p[Keys.PAGE_TURN_ANIM] ?: true,
-                directionPreference = enumOrDefault(p[Keys.DIRECTION], DirectionPreference.AUTO),
-                useArabicIndicDigits = p[Keys.ARABIC_DIGITS] ?: false,
-                pdfLayoutMode = enumOrDefault(p[Keys.PDF_LAYOUT], PdfLayoutMode.CONTINUOUS),
-                pdfFitMode = enumOrDefault(p[Keys.PDF_FIT], PdfFitMode.FIT_WIDTH),
-                pdfNightInvert = p[Keys.PDF_NIGHT_INVERT] ?: false,
-                markdownViewMode = enumOrDefault(p[Keys.MD_VIEW_MODE], MarkdownViewMode.RENDERED),
-                markdownWrapRaw = p[Keys.MD_WRAP_RAW] ?: true,
-                windowBrightness = p[Keys.BRIGHTNESS] ?: -1f,
-            )
-        }
+        .map { p -> mapPreferences(p) }
 
     suspend fun update(transform: (ReaderPreferences) -> ReaderPreferences) {
         dataStore.edit { p ->
-            val current = ReaderPreferences(
-                theme = enumOrDefault(p[Keys.THEME], ReaderTheme.PAPER),
-                fontChoice = enumOrDefault(p[Keys.FONT], FontChoice.SYSTEM),
-                fontSizeSp = (p[Keys.FONT_SIZE] ?: 17f).coerceIn(12f, 32f),
-                lineSpacingMultiplier = (p[Keys.LINE_SPACING] ?: 1.45f).coerceIn(1.1f, 2.2f),
-                horizontalMarginDp = (p[Keys.MARGINS] ?: 18).coerceIn(8, 48),
-                justifyText = p[Keys.JUSTIFY] ?: false,
-                keepScreenOn = p[Keys.KEEP_SCREEN_ON] ?: false,
-                pageTurnAnimation = p[Keys.PAGE_TURN_ANIM] ?: true,
-                directionPreference = enumOrDefault(p[Keys.DIRECTION], DirectionPreference.AUTO),
-                useArabicIndicDigits = p[Keys.ARABIC_DIGITS] ?: false,
-                pdfLayoutMode = enumOrDefault(p[Keys.PDF_LAYOUT], PdfLayoutMode.CONTINUOUS),
-                pdfFitMode = enumOrDefault(p[Keys.PDF_FIT], PdfFitMode.FIT_WIDTH),
-                pdfNightInvert = p[Keys.PDF_NIGHT_INVERT] ?: false,
-                markdownViewMode = enumOrDefault(p[Keys.MD_VIEW_MODE], MarkdownViewMode.RENDERED),
-                markdownWrapRaw = p[Keys.MD_WRAP_RAW] ?: true,
-                windowBrightness = p[Keys.BRIGHTNESS] ?: -1f,
-            )
-            val next = transform(current)
+            val next = transform(mapPreferences(p))
             p[Keys.THEME] = next.theme.name
             p[Keys.FONT] = next.fontChoice.name
             p[Keys.FONT_SIZE] = next.fontSizeSp.coerceIn(12f, 32f)
@@ -103,8 +69,33 @@ class ReaderPreferencesRepository(private val dataStore: DataStore<Preferences>)
             p[Keys.MD_VIEW_MODE] = next.markdownViewMode.name
             p[Keys.MD_WRAP_RAW] = next.markdownWrapRaw
             p[Keys.BRIGHTNESS] = next.windowBrightness
+            p[Keys.DYNAMIC_COLOR] = next.useDynamicColor
+            p[Keys.EXPRESSIVE_MOTION] = next.useExpressiveMotion
+            p[Keys.UPDATE_OPT_IN] = next.updateCheckOptIn
         }
     }
+
+    private fun mapPreferences(p: Preferences): ReaderPreferences = ReaderPreferences(
+        theme = enumOrDefault(p[Keys.THEME], ReaderTheme.PAPER),
+        fontChoice = enumOrDefault(p[Keys.FONT], FontChoice.SYSTEM),
+        fontSizeSp = (p[Keys.FONT_SIZE] ?: 17f).coerceIn(12f, 32f),
+        lineSpacingMultiplier = (p[Keys.LINE_SPACING] ?: 1.45f).coerceIn(1.1f, 2.2f),
+        horizontalMarginDp = (p[Keys.MARGINS] ?: 18).coerceIn(8, 48),
+        justifyText = p[Keys.JUSTIFY] ?: false,
+        keepScreenOn = p[Keys.KEEP_SCREEN_ON] ?: false,
+        pageTurnAnimation = p[Keys.PAGE_TURN_ANIM] ?: true,
+        directionPreference = enumOrDefault(p[Keys.DIRECTION], DirectionPreference.AUTO),
+        useArabicIndicDigits = p[Keys.ARABIC_DIGITS] ?: false,
+        pdfLayoutMode = enumOrDefault(p[Keys.PDF_LAYOUT], PdfLayoutMode.CONTINUOUS),
+        pdfFitMode = enumOrDefault(p[Keys.PDF_FIT], PdfFitMode.FIT_WIDTH),
+        pdfNightInvert = p[Keys.PDF_NIGHT_INVERT] ?: false,
+        markdownViewMode = enumOrDefault(p[Keys.MD_VIEW_MODE], MarkdownViewMode.RENDERED),
+        markdownWrapRaw = p[Keys.MD_WRAP_RAW] ?: true,
+        windowBrightness = p[Keys.BRIGHTNESS] ?: -1f,
+        useDynamicColor = p[Keys.DYNAMIC_COLOR] ?: false,
+        useExpressiveMotion = p[Keys.EXPRESSIVE_MOTION] ?: true,
+        updateCheckOptIn = p[Keys.UPDATE_OPT_IN] ?: false,
+    )
 
     private inline fun <reified T : Enum<T>> enumOrDefault(raw: String?, default: T): T {
         if (raw == null) return default

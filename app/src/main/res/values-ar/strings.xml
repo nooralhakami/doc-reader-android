@@ -122,4 +122,26 @@
     <string name="done">تم</string>
     <string name="reopen_file">إعادة فتح الملف</string>
     <string name="progress_percent">%1$s%%</string>
+
+    <!-- Material 3 Expressive والتحديثات (بلا إذن إنترنت افتراضياً) -->
+    <string name="dynamic_color">ألوان ديناميكية (أندرويد 12+)</string>
+    <string name="expressive_motion">انتقالات سلسة</string>
+    <string name="updates_and_about">التحديثات وحول التطبيق</string>
+    <string name="installed_version">الإصدار المثبّت: %1$s</string>
+    <string name="updates_privacy_notice">هذه النسخة لا تملك إذن INTERNET مطلقاً. فحص التحديثات معطّل افتراضياً ولا يتصل بأي خادم في الخلفية.</string>
+    <string name="updates_opt_in_toggle">تفعيل فحص التحديثات اليدوي</string>
+    <string name="updates_open_site">فتح صفحة التحميل في المتصفح</string>
+    <string name="updates_check_local_json">فحص ملف update.json محلي</string>
+    <string name="updates_up_to_date">لديك أحدث إصدار (v%1$s).</string>
+    <string name="updates_optional_title">يتوفر تحديث اختياري</string>
+    <string name="updates_forced_title">تحديث إجباري مطلوب</string>
+    <string name="updates_forced_reason_min">إصدارك المثبّت أقدم من الحد الأدنى المدعوم (%1$s).</string>
+    <string name="updates_forced_reason_flag">تم وسم هذا الإصدار كتحديث إجباري من الناشر.</string>
+    <string name="updates_new_version">الإصدار الجديد: %1$s</string>
+    <string name="updates_download_browser">التحميل عبر المتصفح</string>
+    <string name="updates_later">لاحقاً</string>
+    <string name="updates_invalid_json">تعذّر قراءة ملف update.json. تأكد من مطابقته للصيغة المعتمدة.</string>
+    <string name="updates_disabled_hint">فعّل خيار الفحص اليدوي أعلاه لفتح صفحة التحميل أو فحص ملف update.json.</string>
+    <string name="updates_no_browser">لا يوجد متصفح متاح لفتح رابط التحميل.</string>
+    <string name="sha256_label">بصمة SHA-256</string>
 </resources>

@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.view.WindowManager
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -594,6 +595,7 @@ fun ReaderSettingsSheet(
     onUpdatePrefs: ((ReaderPreferences) -> ReaderPreferences) -> Unit,
     onOpenBookmarks: () -> Unit,
     onSelectEncoding: ((String?) -> Unit)? = null,
+    onOpenUpdates: (() -> Unit)? = null,
     onDismiss: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
@@ -831,6 +833,30 @@ fun ReaderSettingsSheet(
                 checked = prefs.pageTurnAnimation,
                 onCheckedChange = { v -> onUpdatePrefs { it.copy(pageTurnAnimation = v) } },
             )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                SwitchRow(
+                    label = stringResource(R.string.dynamic_color),
+                    checked = prefs.useDynamicColor,
+                    onCheckedChange = { v -> onUpdatePrefs { it.copy(useDynamicColor = v) } },
+                )
+            }
+            SwitchRow(
+                label = stringResource(R.string.expressive_motion),
+                checked = prefs.useExpressiveMotion,
+                onCheckedChange = { v -> onUpdatePrefs { it.copy(useExpressiveMotion = v) } },
+            )
+            if (onOpenUpdates != null) {
+                HorizontalDivider()
+                TextButton(
+                    onClick = {
+                        onDismiss()
+                        onOpenUpdates()
+                    },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.updates_and_about))
+                }
+            }
         }
     }
 }
